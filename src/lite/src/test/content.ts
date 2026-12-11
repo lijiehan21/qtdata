@@ -14,9 +14,13 @@ const demoAlpha: Recipe = {
   slots: { source: '输入数据源', compute: '计算环境', output: '输出载体' },
   deployment: { source: '示例站点', compute: '本机', output: '示例 JSON' },
   acceptance: [
-    { id: 'demo-reachable', standard: '示例标准甲', check: '示例判法甲', evidence: '示例证据甲' },
-    { id: 'demo-fields', standard: '示例标准乙', check: '示例判法乙', evidence: '示例证据乙' },
+    { id: 'demo-reachable', kind: 'structural', standard: '示例标准甲', check: '示例判法甲', evidence: '示例证据甲' },
+    { id: 'demo-values', kind: 'semantic', standard: '示例标准乙', check: '示例判法乙', evidence: '示例证据乙' },
   ],
+  execution: { snapshot: '示例快照', image: '示例环境', command: '示例命令', log: '示例执行记录' },
+  sample: { rows: 1, columns: ['示例列'], preview: [{ '示例列': '示例值' }] },
+  sourceTerms: { source: '示例数据源', terms: '示例条款', note: '仅整理元数据' },
+  versionHistory: [{ version: '示例版本', date: '2026-01-01', note: '示例记录' }],
 } as Recipe
 
 const demoBeta: Recipe = {

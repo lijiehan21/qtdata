@@ -78,6 +78,16 @@ describe('数据 recipes lite', () => {
     expect(acceptance.querySelectorAll('input')).toHaveLength(0)
   })
 
+  it('契约 v2 的交付证据可见，验收项标注语义检查', () => {
+    renderAt('/recipes/demo-alpha')
+
+    const evidence = screen.getByRole('heading', { level: 2, name: '交付证据' }).parentElement!
+    expect(evidence).toHaveTextContent('示例快照')
+    expect(evidence).toHaveTextContent('示例执行记录')
+    expect(evidence).toHaveTextContent('示例数据源')
+    expect(screen.getByText(/语义检查/)).toBeInTheDocument()
+  })
+
   it('认领入口不在 lite：未认领时不给表单，也不给按钮', () => {
     renderAt('/recipes/demo-alpha')
 

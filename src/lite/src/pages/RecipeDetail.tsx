@@ -14,6 +14,7 @@ export default function RecipeDetail() {
 
   const row = claimOf(recipe.slug)
   const status = row ? '已认领' : '未认领'
+  const evidence = recipe.execution || recipe.sample || recipe.sourceTerms || recipe.versionHistory
 
   return (
     <section className="liteCard">
@@ -52,6 +53,42 @@ export default function RecipeDetail() {
           </p>
         </section>
       )}
+      {evidence && (
+        <section className="liteSection">
+          <h2>交付证据</h2>
+          <dl className="liteDeployment">
+            {recipe.execution && (
+              <>
+                <div><dt>输入快照</dt><dd>{recipe.execution.snapshot}</dd></div>
+                <div><dt>执行环境</dt><dd>{recipe.execution.image}</dd></div>
+                <div><dt>执行命令</dt><dd>{recipe.execution.command}</dd></div>
+                <div><dt>执行记录</dt><dd>{recipe.execution.log}</dd></div>
+              </>
+            )}
+            {recipe.sample && (
+              <div>
+                <dt>样例数据</dt>
+                <dd>
+                  {recipe.sample.rows} 行 · {recipe.sample.columns.join('、')}
+                  {recipe.sample.preview.length > 0 && ` · ${JSON.stringify(recipe.sample.preview)}`}
+                </dd>
+              </div>
+            )}
+            {recipe.sourceTerms && (
+              <div>
+                <dt>数据源条款</dt>
+                <dd>{recipe.sourceTerms.source} · {recipe.sourceTerms.terms} · {recipe.sourceTerms.note}</dd>
+              </div>
+            )}
+            {recipe.versionHistory?.map((v) => (
+              <div key={`${v.version}-${v.date}`}>
+                <dt>{v.date}</dt>
+                <dd>{v.version} · {v.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       <section className="liteSection">
         <h2>步骤</h2>
         <ol className="liteSteps">
@@ -67,7 +104,7 @@ export default function RecipeDetail() {
             {recipe.acceptance.map((item) => (
               <li key={item.id} className="liteCheck">
                 <p>{item.standard}</p>
-                <p className="liteMarkBy">怎么判：{item.check}</p>
+                <p className="liteMarkBy">{item.kind === 'semantic' ? '语义检查' : '结构检查'} · 怎么判：{item.check}</p>
                 <p className="liteMarkBy">留证据：{item.evidence}</p>
               </li>
             ))}
