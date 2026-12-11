@@ -42,8 +42,12 @@
 | `recipes[].goal` | 目标：一句话说清这份配方交付什么 |
 | `recipes[].slots` | 三个槽位名（输入数据源 / 计算环境 / 输出载体），方案固定这三个位置 |
 | `recipes[].deployment` | 本单接入：换一个客户只改这段，验收标准不动 |
-| `recipes[].acceptance[]` | 验收标准：`id` 稳定、`standard` 是判定句、`check` 是怎么判（可重跑）、`evidence` 是判完留什么 |
+| `recipes[].acceptance[]` | 验收标准：`id` 稳定、`kind` 区分结构检查与语义检查（缺省为 `structural`）、`standard` 是判定句、`check` 是怎么判（可重跑）、`evidence` 是判完留什么 |
 | `recipes[].steps` | 实做方案，按顺序的一串动作说明 |
+| `recipes[].execution` | 复现证据：输入快照、执行环境、执行命令、执行记录摘要 |
+| `recipes[].sample` | 样例数据：行数、交付列、样例记录 |
+| `recipes[].sourceTerms` | 数据源与使用条款摘要 |
+| `recipes[].versionHistory` | 版本历史，版本号由用户裁定 |
 
 ## 响应
 
@@ -68,8 +72,13 @@ go run ./cmd/qtdata-content -file recipes.json
 # 生产：写进 OSS 桶（凭据走 QTDATA_OSS_*）
 QTDATA_STORE_DRIVER=oss QTDATA_STORE_PATH=qtdata-provider go run ./cmd/qtdata-content -file recipes.json
 
+# 新配方按契约 v2 校验完整证据字段，校验不过拒绝写入
+go run ./cmd/qtdata-content -file recipes.json -strict-v2
+
 # 核对持久层里那份
 go run ./cmd/qtdata-content
 ```
+
+v2 是增量扩展，载荷版本仍为 1；字段形状与校验规则见 `docs/contracts/recipe-v2.md`。
 
 不发版、不重启 provider，Lite 下一次请求就能读到。
