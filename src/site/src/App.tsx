@@ -14,11 +14,11 @@ const audiences = [
 const highlights = [
   {
     name: '标准化交付单元',
-    description: '交付单元是一份数据配方：来源、交付列、步骤与验收标准写在其中，连同执行记录一并交付。',
+    description: '数据配方写明来源、交付列、步骤与验收标准，并附输入快照、执行记录、样例数据、数据源条款与版本历史。',
   },
   {
     name: '可复现与溯源',
-    description: '同一份配方重跑得到同一份结果；任一字段都能追到它的来源与处理步骤。',
+    description: '同一份输入快照与配方重跑得到同一份结果；字段可追到来源与处理步骤。验收覆盖结构检查与语义检查。',
   },
 ]
 
@@ -29,8 +29,8 @@ const modes: {
 }[] = [
   {
     name: '标准',
-    description: '按平台上的现成配方执行，报价按配方计。',
-    link: { text: '看现成配方', href: 'https://lite.data.quanttide.com' },
+    description: '按平台上的现成配方执行，报价按配方计。配方附样例数据与执行记录。',
+    link: { text: '看现成配方与执行记录', href: 'https://lite.data.quanttide.com' },
   },
   {
     name: '定制',
