@@ -2,6 +2,7 @@ package content
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 
 	"github.com/quanttide/qtdata-provider/internal/store"
@@ -65,5 +66,51 @@ func TestLoadFromStore(t *testing.T) {
 	slugs, err := Slugs(raw)
 	if err != nil || len(slugs) != 2 {
 		t.Fatalf("slugs = %v, err = %v", slugs, err)
+	}
+}
+
+// 契约 v2 的夹具：所有值均为编造数据，不对应线上配方。
+const v2Sample = `[{
+  "slug": "demo-panel-profile",
+  "name": "示例配方",
+  "belongsTo": "demo 示例分组",
+  "summary": "示例摘要",
+  "status": "live",
+  "steps": ["步骤一"],
+  "execution": {"snapshot":"snap-demo","image":"example/runner:1","command":"run demo","log":"示例执行记录"},
+  "sample": {"rows":1,"columns":["variable","year"],"preview":[{"variable":"demo_var","year":2000}]},
+  "sourceTerms": {"source":"示例数据源","terms":"示例条款","note":"仅整理元数据"},
+  "versionHistory": [{"version":"示例版本","date":"2026-01-01","note":"示例记录"}],
+  "acceptance": [
+    {"id":"demo-rows","kind":"structural","standard":"示例结构标准","check":"示例判法","evidence":"示例证据"},
+    {"id":"demo-values","kind":"semantic","standard":"示例语义标准","check":"示例判法","evidence":"示例证据"}
+  ]
+}]`
+
+func TestValidateV2AcceptsCompleteRecipe(t *testing.T) {
+	if err := ValidateV2([]byte(v2Sample)); err != nil {
+		t.Fatalf("ValidateV2: %v", err)
+	}
+}
+
+func TestValidateV2RejectsMissingEvidence(t *testing.T) {
+	missing := strings.Replace(v2Sample, `"snapshot":"snap-demo",`, "", 1)
+	err := ValidateV2([]byte(missing))
+	if err == nil || !strings.Contains(err.Error(), "execution.snapshot") {
+		t.Fatalf("缺执行快照应报错并指名字段，err = %v", err)
+	}
+}
+
+func TestValidateV2RequiresSemanticCriterion(t *testing.T) {
+	noSemantic := strings.Replace(v2Sample, `"kind":"semantic"`, `"kind":"structural"`, 1)
+	err := ValidateV2([]byte(noSemantic))
+	if err == nil || !strings.Contains(err.Error(), "kind=semantic") {
+		t.Fatalf("缺语义验收项应报错，err = %v", err)
+	}
+}
+
+func TestValidateV2RejectsLegacyShape(t *testing.T) {
+	if err := ValidateV2([]byte(sample)); err == nil {
+		t.Fatal("v1 配方不带 v2 字段时 strict 校验应拒绝")
 	}
 }
