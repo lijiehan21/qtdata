@@ -3,7 +3,6 @@
 ### P2 基础设施
 
 - [ ] `conftest.py`：provider + Flutter app 启停
-- [ ] `screens/`：基于 xdotool 的 Page Object
 - [ ] `utils/`：截图、录屏
 
 ### P3 场景层

@@ -76,8 +76,7 @@ React 19 + TypeScript + Vite 展示站，技术栈对齐 qtclass-site。首页�
 | `src/studio/ROADMAP.md` | 2026-12-10 推翻重写：观测对象从项目看板换成配方链路（配方→认领→执行→验收） | 新规划待执行；一段（依赖 A 全量认领读接口、依赖 B 验收数据源）未开始，旧的「qtdata-data 包 + 页面路由」规划作废 |
 | `src/provider/ROADMAP.md` | 数据处理 API + 资产 API + 持久化 | 持久化已完成（filestore，2026-09-24 Go 重写）；数据处理与资产 API 未开始；包名写 `qtdata-process`，与 studio 的 `qtdata-data` 不一致 |
 | `src/site/ROADMAP.md` | v0.1.0 首页 + 部署链路；v0.2.0 服务详情页 + 内容契约化 | 首页 ✅，其余未开始（唯一与实现对齐的 ROADMAP） |
-| `tests/ROADMAP.md` | P2 基础设施（conftest/screens/utils）、P3 场景层 | 均未勾选 |
-| `tests/screens/ROADMAP.md` | Project/Data/Asset 三个 Page Object 规格 | 规格已写，实现状态未标注 |
+| `tests/ROADMAP.md` | P2 基础设施（conftest/utils）、P3 场景层 | 均未勾选 |
 
 ## 文档覆盖
 
@@ -88,7 +87,7 @@ React 19 + TypeScript + Vite 展示站，技术栈对齐 qtclass-site。首页�
 | `docs/index.md` | 有 |
 | `docs/{brd,prd,add,dev,ixd,drd,pmd}` | **已移除**（2026-08-08），由 `docs/dev-guide/` 承接 |
 | `examples/` | **已移除**（2026-09-24：dataset-api 整合进 `src/provider`，prototype 与 default 已删除） |
-| `tests/` | README + ROADMAP + conftest.py + screens/ + usecases/ + utils/ |
+| `tests/` | README + ROADMAP + conftest.py + utils/ |
 | `README.md` | 有（2026-09-24 按实际结构重写） |
 | `CHANGELOG.md`（根） | 停在 0.0.1（2026-05-14），8 月以来变更只在各组件 CHANGELOG |
 

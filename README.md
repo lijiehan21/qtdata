@@ -21,8 +21,6 @@ src/lite/                – React 19 + TypeScript + Vite lite 端（轻量对�
 docs/                    – 工作文档
   dev-guide/             – 开发指南：用户故事地图与业务线场景（单文件）
 tests/                   – 端到端测试（pytest + xdotool）
-  screens/               – 页面层（Page Object）
-  usecases/              – 用例层（pytest 业务序列）
   utils/                 – 工具层（BasePage、截图、录屏）
 
 scripts/                 – 运行脚本（run-studio-linux.sh）
