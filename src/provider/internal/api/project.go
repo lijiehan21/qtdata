@@ -32,6 +32,9 @@ func RegisterProjectRoutes(mux *http.ServeMux, st store.Store) {
 	mux.HandleFunc("GET /projects", h.list)
 	mux.HandleFunc("POST /projects", h.create)
 	mux.HandleFunc("GET /projects/{id}", h.get)
+	mux.HandleFunc("GET /projects/{id}/summary", func(w http.ResponseWriter, r *http.Request) {
+		projectSummary(w, r, st)
+	})
 	mux.HandleFunc("PUT /projects/{id}", h.update)
 	mux.HandleFunc("DELETE /projects/{id}", h.delete)
 }

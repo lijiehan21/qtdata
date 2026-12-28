@@ -4,6 +4,7 @@ package model
 // Type 取值沿用四类：requirement / agreement / execution / acceptance。
 type Task struct {
 	ID          string `json:"id"`
+	ProjectID   string `json:"projectId,omitempty"`
 	Title       string `json:"title"`
 	Description string `json:"description,omitempty"`
 	Type        string `json:"type"`
