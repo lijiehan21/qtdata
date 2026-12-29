@@ -24,10 +24,11 @@ qtdata 的接口做两件事：读配方内容、维护配方。请求与响应�
 | GET/PUT/DELETE | `/datasets/{id}` | 单条数据集 |
 | GET/POST | `/projects` | 项目列表 / 新建 |
 | GET/PUT/DELETE | `/projects/{id}` | 单个项目 |
+| GET | `/projects/{id}/summary` | 项目进度自然语言摘要（只读聚合） |
 | GET/POST | `/tasks` | 任务列表 / 新建 |
 | GET/PUT/DELETE | `/tasks/{id}` | 单个任务 |
 
-数据集 / 项目 / 任务的三组 CRUD 未挂网关，只在 FC 直连地址可达（排查用）；表中其余端点都走公网基址。
+数据集 / 项目 / 任务的三组 CRUD 与项目进度摘要未挂网关，只在 FC 直连地址可达（排查用）；表中其余端点都走公网基址。
 
 ## 内容载荷
 

@@ -20,6 +20,10 @@
 
 ## [未发布]
 
+### 新增
+
+- `GET /projects/{id}/summary`：按已有任务状态只读聚合项目进度摘要（当前阶段、按类型分组的完成情况、近 7 天变化）；`Task` 增加 `projectId` 字段以按项目筛选，`PUT /tasks/{id}` 整体替换时须原样回传
+
 ### 变更
 
 - 内容端点路径改造，去掉 `/content` 前缀：`GET /content` → `GET /recipes/`（载荷），`GET/PUT /content/recipes` → `GET/PUT /recipes`（导出与整体替换）；网关与两端消费方同步

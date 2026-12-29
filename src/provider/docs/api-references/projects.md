@@ -36,3 +36,7 @@ curl -s -X POST http://127.0.0.1:8000/projects -d 'not-json'
 ```
 
 `GET /projects` 返回数组，按 `id` 排序；`PUT` 整体替换；`DELETE` 成功返回 `204`。整体替换的注意事项见[接口参考](index.md)·更新是整体替换。
+
+## 进度摘要
+
+`GET /projects/{id}/summary` 返回 `{"project_id": "...", "summary": "..."}`，只读聚合该项目已有任务：当前阶段、按类型分组的完成情况、近 7 天状态变化。任务通过 `projectId` 归属项目，不计入其他项目的任务。项目不存在回 `404` `NOT_FOUND`。

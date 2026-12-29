@@ -7,6 +7,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 |:-----|:-----|:-----|:-----|
 | `id` | string | 服务端分配 | 32 位十六进制 |
+| `projectId` | string | 否 | 所属项目 id，供 `GET /projects/{id}/summary` 按项目筛选；`PUT` 整体替换时须原样回传 |
 | `title` | string | 是 | 任务标题 |
 | `description` | string | 否 | 说明，缺省不出现 |
 | `type` | string | 否 | 沿用四类：`requirement` / `agreement` / `execution` / `acceptance` |
@@ -27,7 +28,7 @@ curl -s -X POST http://127.0.0.1:8000/tasks \
 {"id":"341c7a7226bc707ffd622ede4082326b","title":"清洗课程档案","type":"execution","status":"todo","createdAt":"2026-10-21T04:06:48Z","updatedAt":"2026-10-21T04:06:48Z"}
 ```
 
-整体替换（不带 `createdAt` 就会被清空，这是当前实现的实际行为）：
+整体替换（不带 `createdAt` 与 `projectId` 就会被清空，这是当前实现的实际行为）：
 
 ```bash
 curl -s -X PUT http://127.0.0.1:8000/tasks/341c7a7226bc707ffd622ede4082326b \

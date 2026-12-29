@@ -16,6 +16,7 @@
 | PUT | `/datasets/{id}` | 整体替换数据集 |
 | DELETE | `/datasets/{id}` | 删除数据集 |
 | — | `/projects`、`/tasks` | 同上五个动作 |
+| GET | `/projects/{id}/summary` | 项目进度摘要，返回 `{"project_id": "...", "summary": "..."}` |
 
 ## 状态码
 
@@ -33,7 +34,7 @@
 
 ## 更新是整体替换
 
-`PUT` 用一个新对象覆盖旧记录：请求体里没出现的字段会成为零值。`onUpdate` 只刷新 `updatedAt`，不补别的字段，所以**整体替换会把 `createdAt` 清空**（实测：PUT 一个任务后返回 `"createdAt":""`）。要保住创建时间，客户端得把 `createdAt` 原样回传。
+`PUT` 用一个新对象覆盖旧记录：请求体里没出现的字段会成为零值。`onUpdate` 只刷新 `updatedAt`，不补别的字段，所以**整体替换会把 `createdAt` 清空**（实测：PUT 一个任务后返回 `"createdAt":""`）。任务的 `projectId` 同理，未回传即清空项目归属。要保住这些字段，客户端得原样回传。
 
 ## 时间字段
 
